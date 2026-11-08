@@ -1464,14 +1464,10 @@ static void final_adjust(fan_table_t &fan_table) {
         fan_table[PUNG_OF_TERMINALS_OR_HONORS] = 0;
         fan_table[ONE_VOIDED_SUIT] = 0;
     }
-    // Four Concealed Pungs does not score All Pungs, Concealed Hand; convert Fully Concealed Hand to Self-Drawn
+    // Four Concealed Pungs does not score All Pungs or Concealed Hand.
     if (fan_table[FOUR_CONCEALED_PUNGS]) {
         fan_table[ALL_PUNGS] = 0;
         fan_table[CONCEALED_HAND] = 0;
-        if (fan_table[FULLY_CONCEALED_HAND]) {
-            fan_table[FULLY_CONCEALED_HAND] = 0;
-            fan_table[SELF_DRAWN] = 1;
-        }
     }
     // Pure Terminal Chows does not score Seven Pairs, Full Flush, All Chows, Pure Double Chow, Two Terminal Chows, One Voided Suit, No Honors
     if (fan_table[PURE_TERMINAL_CHOWS]) {
@@ -2138,6 +2134,10 @@ static bool calculate_honors_and_knitted_tiles(const tile_t *unique_tiles, intpt
 
 static void adjust_by_win_flag_4_special_form(wind_t seat_wind, win_flag_t win_flag, fan_table_t &fan_table) {
     adjust_by_win_flag(win_flag, fan_table);
+    if (win_flag & WIN_FLAG_SELF_DRAWN) {
+        fan_table[FULLY_CONCEALED_HAND] = 1;
+        fan_table[SELF_DRAWN] = 0;
+    }
 #if SUPPORT_BLESSINGS
     // Blessing of Heaven, Blessing of Earth, Blessing of Human
     if (win_flag & WIN_FLAG_INITIAL) {
@@ -2287,7 +2287,7 @@ static bool calculate_nine_gates_fan(const tile_table_t &standing_table, tile_t 
     fan_table[NINE_GATES] = 1;
 
     // Win on 1 or 9 adds Pure Straight, Tile Hog
-    // Win on 2, 5, or 8 adds Two Concealed Pungs, Pung of Terminals or Honors
+    // Win on 2, 5, or 8 adds Two Concealed Pungs. Nine Gates excludes Pung of Terminals or Honors.
     // Win on 2, 3, 4, 6, 7, or 8 adds Short Straight
     switch (r) {
     case 1: case 9:
@@ -2297,11 +2297,9 @@ static bool calculate_nine_gates_fan(const tile_table_t &standing_table, tile_t 
     case 2: case 8:
         fan_table[TWO_CONCEALED_PUNGS] = 1;
         fan_table[SHORT_STRAIGHT] = 1;
-        fan_table[PUNG_OF_TERMINALS_OR_HONORS] = 1;
         break;
     case 5:
         fan_table[TWO_CONCEALED_PUNGS] = 1;
-        fan_table[PUNG_OF_TERMINALS_OR_HONORS] = 1;
         break;
     case 4: case 7: case 3: case 6:
         fan_table[SHORT_STRAIGHT] = 1;

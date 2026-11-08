@@ -307,13 +307,13 @@ const uint16_t fan_value<Dummy>::table[] = {
     16, 16, 16, 16, 16, 16,
     12, 12, 12, 12, 12,
     8, 8, 8, 8, 8, 8, 8, 8, 8,
-    6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 8, 6,  // Two Concealed Kongs is 8 fan
     4, 4, 4, 4,
     2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1
 #if SUPPORT_CONCEALED_KONG_AND_MELDED_KONG
-    , 5
+    , 6
 #endif
 #if SUPPORT_BLESSINGS
     , 8, 8, 8, 8
